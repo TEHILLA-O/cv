@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #fafaf9;
+  --color-surface: #ffffff;
+  --color-text: #1c1917;
+  --color-text-muted: #57534e;
+  --color-accent: #0f766e;
+  --color-accent-hover: #0d9488;
+  --color-accent-soft: rgba(15, 118, 110, 0.12);
+  --color-border: #e7e5e4;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Georgia", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0c0a09;
+    --color-surface: #1c1917;
+    --color-text: #fafaf9;
+    --color-text-muted: #a8a29e;
+    --color-accent: #2dd4bf;
+    --color-accent-hover: #5eead4;
+    --color-accent-soft: rgba(45, 212, 191, 0.15);
+    --color-border: #292524;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.section-heading {
+  display: inline-block;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.hero-card-gradient {
+  background:
+    linear-gradient(135deg, var(--color-accent-soft) 0%, transparent 50%),
+    linear-gradient(220deg, var(--color-accent-soft) 0%, transparent 38%);
+  background-color: var(--color-surface);
+  background-blend-mode: overlay;
+}
+
+.section-label {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+}
+
+@media print {
+  nav,
+  .sr-only,
+  a[href^="#"] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #111;
+  }
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  a[href^="mailto:"]::after,
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #555;
+  }
+}

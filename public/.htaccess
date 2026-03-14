@@ -1,0 +1,6 @@
+# Hostinger: use index.html as the default document
+DirectoryIndex index.html
+
+# Optional: if you get 404s when refreshing the page, uncomment the next 2 lines:
+# RewriteEngine On
+# RewriteRule ^(.*)$ index.html [L,QSA]
