@@ -81,4 +81,4 @@ The static export can be uploaded to any host. Step by step instructions for Hos
 
 ## Licence
 
-No licence file is included, so all rights are reserved by default.
+MIT. See [LICENSE](LICENSE).
